@@ -20,7 +20,7 @@ import {
   Award
 } from 'lucide-react';
 import { useApp } from '@/context/AppContext';
-import { getDayPointsBudget, DAY_KEYS, isRoutineScheduledForDay } from '@/utils/calculations';
+import { getDayPointsBudget, DAY_KEYS, isRoutineScheduledForDay, formatTime12h, formatTimeSlot12h } from '@/utils/calculations';
 
 const DAYS_OF_WEEK = [
   { key: 'mon', label: 'Monday', short: 'Mon', num: 1 },
@@ -454,7 +454,7 @@ export const WeeklyScheduleView = () => {
                       </span>
                     ) : (
                       <span style={{ fontSize: '0.68rem', color: 'var(--text-muted)' }}>
-                        {dayRoutines[0]?.timeSlot ? dayRoutines[0].timeSlot.split('-')[0].trim() : ''}
+                        {formatTime12h(dayRoutines[0]?.startTime || (dayRoutines[0]?.timeSlot ? dayRoutines[0].timeSlot.split('-')[0].trim() : ''))}
                       </span>
                     )}
                   </div>
@@ -484,7 +484,7 @@ export const WeeklyScheduleView = () => {
                             </span>
                           </div>
                           <span style={{ fontSize: '0.68rem', color: 'var(--text-muted)', flexShrink: 0 }}>
-                            {r.timeSlot ? r.timeSlot.split('-')[0].trim() : ''}
+                            {formatTime12h(r.startTime || (r.timeSlot ? r.timeSlot.split('-')[0].trim() : ''))}
                           </span>
                         </div>
                       );
@@ -602,7 +602,7 @@ export const WeeklyScheduleView = () => {
 
                         <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.7rem', color: 'var(--text-secondary)' }}>
                           <Clock size={11} />
-                          <span>{event.timeSlot}</span>
+                          <span>{formatTimeSlot12h(event.timeSlot)}</span>
                           <span style={{ color: 'var(--text-muted)' }}>({event.durationMinutes || 60}m)</span>
                         </div>
 
@@ -821,7 +821,9 @@ export const WeeklyScheduleView = () => {
                 {/* Time Range */}
                 <div className="grid-2">
                   <div className="form-group">
-                    <label className="form-label">Start Time</label>
+                    <label className="form-label">
+                      Start Time {startTime ? <span style={{ color: 'var(--primary-light)', fontWeight: 700 }}>({formatTime12h(startTime)})</span> : ''}
+                    </label>
                     <input
                       type="time"
                       className="form-input"
@@ -830,7 +832,9 @@ export const WeeklyScheduleView = () => {
                     />
                   </div>
                   <div className="form-group">
-                    <label className="form-label">End Time</label>
+                    <label className="form-label">
+                      End Time {endTime ? <span style={{ color: 'var(--primary-light)', fontWeight: 700 }}>({formatTime12h(endTime)})</span> : ''}
+                    </label>
                     <input
                       type="time"
                       className="form-input"

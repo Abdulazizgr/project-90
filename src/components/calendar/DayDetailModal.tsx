@@ -10,7 +10,9 @@ import {
   getRoutinesForDay,
   calculate24HourAllocation,
   getDayKeyFromDateStr,
-  isRoutineScheduledForDay
+  isRoutineScheduledForDay,
+  formatTimeRange12h,
+  formatTimeSlot12h
 } from '@/utils/calculations';
 
 export const DayDetailModal = () => {
@@ -205,9 +207,16 @@ export const DayDetailModal = () => {
                   >
                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', flex: 1, minWidth: 0 }}>
                       <span>{routine.icon || meta.icon}</span>
-                      <span style={{ fontSize: '0.8rem', fontWeight: 600, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                        {routine.name || routine.title}
-                      </span>
+                      <div style={{ minWidth: 0 }}>
+                        <div style={{ fontSize: '0.8rem', fontWeight: 600, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                          {routine.name || routine.title}
+                        </div>
+                        {(routine.startTime || routine.timeSlot) && (
+                          <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)' }}>
+                            {routine.timeSlot ? formatTimeSlot12h(routine.timeSlot) : formatTimeRange12h(routine.startTime, routine.endTime)}
+                          </div>
+                        )}
+                      </div>
                     </div>
                     <span style={{ fontSize: '0.72rem', fontWeight: 700, color: isDone ? '#10b981' : isFuture ? 'var(--text-muted)' : '#ef4444', flexShrink: 0, marginLeft: '0.5rem' }}>
                       {isDone ? '✅ Done' : isFuture ? '⚪ Pending' : '❌ Missed'}

@@ -17,7 +17,7 @@ import {
   Sparkles
 } from 'lucide-react';
 import { useApp } from '@/context/AppContext';
-import { isRoutineScheduledForDay, getDayKeyFromDateStr, formatDurationHuman } from '@/utils/calculations';
+import { isRoutineScheduledForDay, getDayKeyFromDateStr, formatDurationHuman, formatTime12h, formatTimeRange12h } from '@/utils/calculations';
 import { getPrayerTimes, FIVE_DAILY_PRAYERS, DAILY_ADHKAR_ITEMS } from '@/utils/prayerTimes';
 
 export const RoutinesView = () => {
@@ -272,7 +272,7 @@ export const RoutinesView = () => {
                   </div>
 
                   <div style={{ fontSize: '0.82rem', fontWeight: 800, color: isDoneToday ? '#10b981' : 'var(--text-primary)', marginBottom: '0.2rem' }}>
-                    {item.time}
+                    {formatTime12h(item.time)}
                   </div>
                   <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)', lineHeight: 1.25 }}>
                     {item.isAdhkar ? item.description : `${item.rakats} Rak'ats • ${item.description}`}
@@ -488,7 +488,7 @@ export const RoutinesView = () => {
                       gap: '0.3rem'
                     }}>
                       <Clock size={13} color="var(--primary-light)" />
-                      {routine.startTime && routine.endTime ? `${routine.startTime} – ${routine.endTime}` : `${dur}m block`}
+                      {routine.startTime && routine.endTime ? formatTimeRange12h(routine.startTime, routine.endTime) : `${dur}m block`}
                     </span>
 
                     <span className="badge" style={{ fontSize: '0.68rem', background: 'var(--bg-input)' }}>

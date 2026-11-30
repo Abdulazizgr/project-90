@@ -11,7 +11,7 @@ import {
   Award
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
-import { formatDurationHuman, getCategoryMeta, getRoutinesForDay } from '../../utils/calculations';
+import { formatDurationHuman, getCategoryMeta, getRoutinesForDay, formatTime12h, formatTimeRange12h, formatTimeSlot12h } from '../../utils/calculations';
 
 export const DailyTimelineView = () => {
   const { data, todayStr, setActiveModal } = useApp();
@@ -35,8 +35,8 @@ export const DailyTimelineView = () => {
       type: 'time_entry',
       id: entry.id,
       title: entry.activityName,
-      time: entry.startTime || '10:00 AM',
-      endTime: entry.endTime,
+      time: formatTime12h(entry.startTime) || '10:00 AM',
+      endTime: formatTime12h(entry.endTime),
       duration: entry.durationMinutes,
       categoryId: entry.categoryId,
       projectId: entry.projectId,
@@ -52,7 +52,7 @@ export const DailyTimelineView = () => {
       return log && (log.completed || log.status === 'done' || log.status === 'completed');
     }).length;
     const r0: any = dayRoutines[0];
-    const firstRoutineTime = r0?.startTime || (r0?.timeSlot ? r0.timeSlot.split('-')[0].trim() : '05:00 AM');
+    const firstRoutineTime = formatTime12h(r0?.startTime) || (r0?.timeSlot ? formatTime12h(r0.timeSlot.split('-')[0].trim()) : '05:00 AM');
 
     timelineEvents.push({
       type: 'routines_group',
@@ -89,7 +89,7 @@ export const DailyTimelineView = () => {
 
   const recurringEvents = (data.recurringWeeklySchedule || []).filter(e => e.days && e.days.includes(dayKey));
   recurringEvents.forEach(re => {
-    const startTimeStr = re.timeSlot?.split('-')?.[0]?.trim() || '06:00 PM';
+    const startTimeStr = formatTime12h(re.timeSlot?.split('-')?.[0]?.trim()) || '06:00 PM';
     timelineEvents.push({
       type: 'recurring_weekly',
       id: `rwe_event_${re.id}`,
@@ -346,7 +346,7 @@ export const DailyTimelineView = () => {
                                 <div>
                                   <div style={{ fontWeight: 600 }}>{routine.title || routine.name}</div>
                                   <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>
-                                    {routine.timeSlot || ''} {log?.location ? `• 📍 ${log.location === 'mosque' ? 'Mosque' : 'Home'}` : ''}
+                                    {routine.timeSlot ? formatTimeSlot12h(routine.timeSlot) : (routine.startTime && routine.endTime ? formatTimeRange12h(routine.startTime, routine.endTime) : '')} {log?.location ? `• 📍 ${log.location === 'mosque' ? 'Mosque' : 'Home'}` : ''}
                                     {log?.reason ? ` • "${log.reason}"` : ''}
                                   </div>
                                 </div>
@@ -427,7 +427,7 @@ export const DailyTimelineView = () => {
 
                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
                       <span className="mono" style={{ fontSize: '0.9rem', fontWeight: 700, color: 'var(--text-primary)' }}>
-                        {event.time} {event.endTime ? `– ${event.endTime}` : ''}
+                        {formatTime12h(event.time)} {event.endTime ? `– ${formatTime12h(event.endTime)}` : ''}
                       </span>
                       {event.duration && (
                         <span className="badge" style={{ background: 'rgba(99, 102, 241, 0.15)', color: 'var(--primary-light)', fontSize: '0.75rem' }}>

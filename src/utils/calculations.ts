@@ -67,6 +67,69 @@ export const parseTimeToMinutes = (timeStr: string): number => {
   return (hours || 0) * 60 + (minutes || 0);
 };
 
+/**
+ * Formats any 24-hour ("05:00", "15:45") or 12-hour ("5:00 pm") time string
+ * into standard 12-hour format with AM/PM (e.g. "05:00 AM", "03:45 PM").
+ */
+export const formatTime12h = (timeStr?: string | null): string => {
+  if (!timeStr) return '';
+  const cleaned = timeStr.trim();
+  if (!cleaned) return '';
+
+  // Already 12-hour: e.g. "05:00 AM", "5:00 PM", "12:30 pm"
+  const ampmMatch = cleaned.match(/^(\d{1,2}):(\d{2})(?::\d{2})?\s*(am|pm)$/i);
+  if (ampmMatch) {
+    let h = parseInt(ampmMatch[1], 10);
+    const m = ampmMatch[2];
+    const mod = ampmMatch[3].toUpperCase();
+    if (h === 0) h = 12;
+    if (h > 12) h = h % 12;
+    const padH = String(h).padStart(2, '0');
+    return `${padH}:${m} ${mod}`;
+  }
+
+  // 24-hour: e.g. "05:00", "15:45", "16:15:00"
+  const match24 = cleaned.match(/^(\d{1,2}):(\d{2})(?::\d{2})?$/);
+  if (!match24) return cleaned;
+
+  let hours = parseInt(match24[1], 10);
+  const minutes = match24[2];
+  if (isNaN(hours)) return cleaned;
+
+  const modifier = hours >= 12 ? 'PM' : 'AM';
+  hours = hours % 12;
+  if (hours === 0) hours = 12;
+  const padHours = String(hours).padStart(2, '0');
+
+  return `${padHours}:${minutes} ${modifier}`;
+};
+
+/**
+ * Formats start and end times into a standard 12-hour range: "05:00 AM – 05:40 AM"
+ */
+export const formatTimeRange12h = (startTime?: string | null, endTime?: string | null): string => {
+  if (!startTime && !endTime) return '';
+  if (startTime && !endTime) return formatTime12h(startTime);
+  if (!startTime && endTime) return formatTime12h(endTime);
+  return `${formatTime12h(startTime)} – ${formatTime12h(endTime)}`;
+};
+
+/**
+ * Parses and formats composite time slots (e.g. "18:00 - 19:30" or "05:00 – 05:40") into 12-hour format
+ */
+export const formatTimeSlot12h = (timeSlotStr?: string | null): string => {
+  if (!timeSlotStr) return '';
+  if (timeSlotStr.includes('–')) {
+    const parts = timeSlotStr.split('–').map(s => s.trim());
+    return `${formatTime12h(parts[0])} – ${formatTime12h(parts[1])}`;
+  }
+  if (timeSlotStr.includes('-')) {
+    const parts = timeSlotStr.split('-').map(s => s.trim());
+    return `${formatTime12h(parts[0])} – ${formatTime12h(parts[1])}`;
+  }
+  return formatTime12h(timeSlotStr);
+};
+
 export const isRoutineScheduledForDay = (routine: Routine, dayKeyOrDateStr: string): boolean => {
   if (!routine || routine.active === false) return false;
   const days = routine.assignedDays || routine.days || [];

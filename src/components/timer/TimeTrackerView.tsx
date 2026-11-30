@@ -17,7 +17,7 @@ import {
   Sparkles
 } from 'lucide-react';
 import { useApp } from '@/context/AppContext';
-import { formatDurationHMS, formatDurationHuman, getCategoryMeta } from '@/utils/calculations';
+import { formatDurationHMS, formatDurationHuman, getCategoryMeta, formatTimeRange12h } from '@/utils/calculations';
 import { exportTimeEntriesAsCSV } from '@/utils/storage';
 
 export const TimeTrackerView = () => {
@@ -455,7 +455,7 @@ export const TimeTrackerView = () => {
                         {/* Right: Time, Duration & Actions */}
                         <div style={{ display: 'flex', alignItems: 'center', gap: '1.25rem' }}>
                           <div style={{ textAlign: 'right', fontSize: '0.8rem', color: 'var(--text-muted)' }}>
-                            <div>{entry.startTime} – {entry.endTime}</div>
+                            <div>{formatTimeRange12h(entry.startTime, entry.endTime)}</div>
                           </div>
 
                           <div className="mono" style={{ fontSize: '1.05rem', fontWeight: 700, minWidth: '70px', textAlign: 'right', color: 'var(--text-primary)' }}>

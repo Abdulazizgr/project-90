@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Play, SunMedium, Moon, Sunrise, Clock, CheckCircle, ChevronRight } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
-import { getCategoryMeta } from '../../utils/calculations';
+import { getCategoryMeta, formatTimeSlot12h, formatTimeRange12h } from '../../utils/calculations';
 
 export const QuickRoutineWidget = () => {
   const { data, setActiveTab, setActiveModal, setModalData } = useApp();
@@ -83,7 +83,7 @@ export const QuickRoutineWidget = () => {
             </div>
 
             <p style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', marginBottom: '0.85rem' }}>
-              {activeRoutine.tagline || activeRoutine.timeSlot}
+              {activeRoutine.tagline || (activeRoutine.timeSlot ? formatTimeSlot12h(activeRoutine.timeSlot) : (activeRoutine.startTime && activeRoutine.endTime ? formatTimeRange12h(activeRoutine.startTime, activeRoutine.endTime) : ''))}
             </p>
 
             {/* Activities List */}

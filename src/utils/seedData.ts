@@ -14,12 +14,12 @@ export const getLocalDateString = (date = new Date()): string => {
 };
 
 export const getLocalTimeString = (date = new Date()): string => {
-  // Return HH:mm in Africa/Addis_Ababa timezone
-  return new Intl.DateTimeFormat('en-GB', {
+  // Return hh:mm AM/PM in Africa/Addis_Ababa timezone (12-hour format)
+  return new Intl.DateTimeFormat('en-US', {
     timeZone: TIMEZONE,
     hour: '2-digit',
     minute: '2-digit',
-    hour12: false
+    hour12: true
   }).format(date);
 };
 

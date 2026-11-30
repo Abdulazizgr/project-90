@@ -28,7 +28,8 @@ import {
   calculateDailyProgress,
   calculate24HourAllocation,
   checkTimeOverlap,
-  parseTimeToMinutes
+  parseTimeToMinutes,
+  formatTimeRange12h
 } from '../utils/calculations';
 import { authClient } from '../lib/auth-client';
 import { ConfirmationModal } from '../components/common/ConfirmationModal';
@@ -912,7 +913,7 @@ export const AppProvider = ({ children }: { children?: React.ReactNode }) => {
     if (overlapCheck.hasOverlap && !entry.isPlanned) {
       return {
         success: false,
-        error: `Overlaps with "${overlapCheck.conflictingEntry?.activityName}" (${overlapCheck.conflictingEntry?.startTime} - ${overlapCheck.conflictingEntry?.endTime}). Every minute must belong to only one activity.`
+        error: `Overlaps with "${overlapCheck.conflictingEntry?.activityName}" (${formatTimeRange12h(overlapCheck.conflictingEntry?.startTime, overlapCheck.conflictingEntry?.endTime)}). Every minute must belong to only one activity.`
       };
     }
 
@@ -972,7 +973,7 @@ export const AppProvider = ({ children }: { children?: React.ReactNode }) => {
     if (overlapCheck.hasOverlap && !fields.isPlanned && !existing.isPlanned) {
       return {
         success: false,
-        error: `Overlaps with "${overlapCheck.conflictingEntry?.activityName}" (${overlapCheck.conflictingEntry?.startTime} - ${overlapCheck.conflictingEntry?.endTime}).`
+        error: `Overlaps with "${overlapCheck.conflictingEntry?.activityName}" (${formatTimeRange12h(overlapCheck.conflictingEntry?.startTime, overlapCheck.conflictingEntry?.endTime)}).`
       };
     }
 

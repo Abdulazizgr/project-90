@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import { X, Plus, Trash2, Clock, Calendar, Sparkles, Moon } from 'lucide-react';
 import { useApp } from '@/context/AppContext';
-import { calculateMinutesBetween, parseTimeToMinutes, formatDurationHuman } from '@/utils/calculations';
+import { calculateMinutesBetween, parseTimeToMinutes, formatDurationHuman, formatTime12h, formatTimeRange12h } from '@/utils/calculations';
 import { PRAYER_ROUTINES, SPIRITUAL_DAILY_ROUTINES } from '@/utils/seedData';
 
 export const RoutineModal = () => {
@@ -238,7 +238,7 @@ export const RoutineModal = () => {
                       transition: 'all 0.15s ease'
                     }}
                   >
-                    {shortLabel} ({p.startTime})
+                    {shortLabel} ({formatTime12h(p.startTime)})
                   </button>
                 );
               })}
@@ -284,7 +284,7 @@ export const RoutineModal = () => {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))', gap: '0.75rem' }}>
             <div>
               <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, marginBottom: '0.35rem' }}>
-                Start Time (24h)
+                Start Time {startTime ? <span style={{ color: 'var(--primary-light)', fontWeight: 800 }}>({formatTime12h(startTime)})</span> : ''}
               </label>
               <input
                 type="time"
@@ -298,7 +298,7 @@ export const RoutineModal = () => {
 
             <div>
               <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, marginBottom: '0.35rem' }}>
-                End Time (24h)
+                End Time {endTime ? <span style={{ color: 'var(--primary-light)', fontWeight: 800 }}>({formatTime12h(endTime)})</span> : ''}
               </label>
               <input
                 type="time"

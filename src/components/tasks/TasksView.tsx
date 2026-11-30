@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import { useApp } from '@/context/AppContext';
 import { Task, Category } from '@/utils/seedData';
+import { formatTime12h } from '@/utils/calculations';
 
 export const TasksView: React.FC = () => {
   const { 
@@ -414,7 +415,7 @@ export const TasksView: React.FC = () => {
                     </span>
                     {(task.startTime || task.deadline) && (
                       <span style={{ display: 'flex', alignItems: 'center', gap: '0.25rem' }} className="mono">
-                        <Clock size={12} /> {task.startTime ? task.startTime : ''}{task.startTime && task.deadline ? ' – ' : ''}{task.deadline ? `Due ${task.deadline}` : ''}
+                        <Clock size={12} /> {task.startTime ? formatTime12h(task.startTime) : ''}{task.startTime && task.deadline ? ' – ' : ''}{task.deadline ? `Due ${formatTime12h(task.deadline)}` : ''}
                       </span>
                     )}
                     {task.notes && (
@@ -615,7 +616,7 @@ export const TasksView: React.FC = () => {
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))', gap: '0.65rem', marginBottom: '0.75rem' }}>
                 <div>
                   <label style={{ display: 'block', fontSize: '0.75rem', fontWeight: 700, color: 'var(--text-secondary)', marginBottom: '0.3rem' }}>
-                    Start Time (Optional)
+                    Start Time (Optional) {startTime ? <span style={{ color: 'var(--primary-light)', fontWeight: 700 }}>({formatTime12h(startTime)})</span> : ''}
                   </label>
                   <input
                     type="time"
@@ -628,7 +629,7 @@ export const TasksView: React.FC = () => {
 
                 <div>
                   <label style={{ display: 'block', fontSize: '0.75rem', fontWeight: 700, color: 'var(--text-secondary)', marginBottom: '0.3rem' }}>
-                    Deadline (Optional)
+                    Deadline (Optional) {deadline ? <span style={{ color: 'var(--primary-light)', fontWeight: 700 }}>({formatTime12h(deadline)})</span> : ''}
                   </label>
                   <input
                     type="time"

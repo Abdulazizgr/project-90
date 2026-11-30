@@ -19,7 +19,8 @@ import { useApp } from '@/context/AppContext';
 import { 
   getDayKeyFromDateStr,
   isRoutineScheduledForDay,
-  formatDurationHuman
+  formatDurationHuman,
+  formatTimeRange12h
 } from '@/utils/calculations';
 import { Routine, Task } from '@/utils/seedData';
 
@@ -276,7 +277,7 @@ export const TodayExecutionBoard: React.FC<TodayExecutionBoardProps> = ({
 
                         <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)', display: 'inline-flex', alignItems: 'center', gap: '0.2rem' }}>
                           <Clock size={11} />
-                          <span>{routine.startTime} - {routine.endTime} ({formatDurationHuman(routine.durationMinutes)})</span>
+                          <span>{formatTimeRange12h(routine.startTime, routine.endTime)} ({formatDurationHuman(routine.durationMinutes)})</span>
                         </span>
                       </div>
 

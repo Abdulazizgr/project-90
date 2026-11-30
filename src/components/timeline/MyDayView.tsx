@@ -25,7 +25,9 @@ import {
   getDayKeyFromDateStr,
   isRoutineScheduledForDay,
   checkTimeOverlap,
-  addDaysToDateStr
+  addDaysToDateStr,
+  formatTime12h,
+  formatTimeRange12h
 } from '@/utils/calculations';
 import { TimeEntry } from '@/utils/seedData';
 
@@ -416,7 +418,7 @@ export const MyDayView: React.FC = () => {
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))', gap: '0.65rem', marginBottom: '0.75rem' }}>
                   <div>
                     <label style={{ display: 'block', fontSize: '0.75rem', fontWeight: 700, color: 'var(--text-secondary)', marginBottom: '0.3rem' }}>
-                      Start Time (24h)
+                      Start Time {startTime ? <span style={{ color: 'var(--primary-light)', fontWeight: 800 }}>({formatTime12h(startTime)})</span> : ''}
                     </label>
                     <input
                       type="time"
@@ -430,7 +432,7 @@ export const MyDayView: React.FC = () => {
 
                   <div>
                     <label style={{ display: 'block', fontSize: '0.75rem', fontWeight: 700, color: 'var(--text-secondary)', marginBottom: '0.3rem' }}>
-                      End Time (24h)
+                      End Time {endTime ? <span style={{ color: 'var(--primary-light)', fontWeight: 800 }}>({formatTime12h(endTime)})</span> : ''}
                     </label>
                     <input
                       type="time"
@@ -568,7 +570,7 @@ export const MyDayView: React.FC = () => {
 
                       <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem 0.6rem', flexWrap: 'wrap', fontSize: '0.75rem', color: 'var(--text-secondary)' }}>
                         <span className="mono" style={{ fontWeight: 600 }}>
-                          {entry.startTime} – {entry.endTime}
+                          {formatTimeRange12h(entry.startTime, entry.endTime)}
                         </span>
                         <span>•</span>
                         <span style={{ fontWeight: 700, color: 'var(--text-primary)' }}>
