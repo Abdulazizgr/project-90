@@ -18,12 +18,14 @@ import {
 } from 'lucide-react';
 import { useApp } from '@/context/AppContext';
 import { isRoutineScheduledForDay, getDayKeyFromDateStr, formatDurationHuman } from '@/utils/calculations';
+import { getPrayerTimes, FIVE_DAILY_PRAYERS } from '@/utils/prayerTimes';
 
 export const RoutinesView = () => {
   const { 
     data, 
     todayStr, 
     deleteRoutine, 
+    feedPrayerRoutines,
     setActiveModal, 
     setModalData, 
     logRoutineTaskExecution,
@@ -35,6 +37,9 @@ export const RoutinesView = () => {
   const categories = data.categories || [];
   const todayLogs = data.routineLogsHistory?.[todayStr] || {};
   const todayDayKey = getDayKeyFromDateStr(todayStr);
+
+  const [justSynced, setJustSynced] = useState(false);
+  const prayerTimesInfo = useMemo(() => getPrayerTimes(), []);
 
   // Filters
   const [activeFilter, setActiveFilter] = useState<'today' | 'all'>('today');
@@ -115,6 +120,178 @@ export const RoutinesView = () => {
             <Plus size={15} />
             <span>Create Routine</span>
           </button>
+        </div>
+      </div>
+
+      {/* 5 Daily Prayers Feed (Fajr to Isha) */}
+      <div className="card" style={{
+        padding: '1.25rem',
+        marginBottom: '1.25rem',
+        background: 'linear-gradient(135deg, rgba(16, 185, 129, 0.08), rgba(6, 182, 212, 0.04), var(--bg-card))',
+        border: '1px solid rgba(16, 185, 129, 0.25)',
+        position: 'relative',
+        overflow: 'hidden'
+      }}>
+        {/* Header Row */}
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem', marginBottom: '1rem' }}>
+          <div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
+              <span style={{ fontSize: '1.25rem' }}>🕌</span>
+              <h2 style={{ fontSize: '1.15rem', fontWeight: 800, margin: 0, color: 'var(--text-primary)' }}>
+                Daily Salah Feed
+              </h2>
+              <span className="badge" style={{
+                fontSize: '0.7rem',
+                fontWeight: 700,
+                background: 'rgba(16, 185, 129, 0.15)',
+                color: '#10b981',
+                border: '1px solid rgba(16, 185, 129, 0.3)'
+              }}>
+                Fajr to Isha • 5 Daily Prayers
+              </span>
+            </div>
+            <p style={{ fontSize: '0.76rem', color: 'var(--text-muted)', margin: '0.2rem 0 0 0' }}>
+              Scheduled daily routines for your 5 obligatory prayers in congregation with Adhkar & Quran
+            </p>
+          </div>
+
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+            <button
+              type="button"
+              className="btn btn-secondary btn-sm"
+              onClick={() => {
+                feedPrayerRoutines();
+                setJustSynced(true);
+                setTimeout(() => setJustSynced(false), 2500);
+              }}
+              style={{
+                fontSize: '0.76rem',
+                fontWeight: 700,
+                gap: '0.35rem',
+                background: justSynced ? 'rgba(16, 185, 129, 0.2)' : undefined,
+                color: justSynced ? '#10b981' : undefined
+              }}
+              title="Feed / Re-sync all 5 daily prayers into routines"
+            >
+              <Sparkles size={14} color={justSynced ? '#10b981' : 'var(--primary-light)'} />
+              <span>{justSynced ? 'Prayers Fed!' : 'Feed All Prayers'}</span>
+            </button>
+          </div>
+        </div>
+
+        {/* 5 Prayers Grid / Mobile-friendly layout */}
+        <div style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 150px), 1fr))',
+          gap: '0.75rem'
+        }}>
+          {FIVE_DAILY_PRAYERS.map((prayer) => {
+            const isNext = prayerTimesInfo.nextPrayer?.id === prayer.id;
+            const log = todayLogs[prayer.routineId] || {};
+            const isDoneToday = log.completed || log.status === 'done' || log.status === 'completed';
+            const matchedRoutine = routines.find((r: any) => r.id === prayer.routineId);
+
+            return (
+              <div
+                key={prayer.id}
+                style={{
+                  padding: '0.85rem 0.95rem',
+                  borderRadius: '14px',
+                  background: isDoneToday 
+                    ? 'rgba(16, 185, 129, 0.12)' 
+                    : isNext 
+                      ? 'rgba(99, 102, 241, 0.12)' 
+                      : 'var(--bg-input)',
+                  border: isDoneToday 
+                    ? '1px solid rgba(16, 185, 129, 0.35)' 
+                    : isNext 
+                      ? '1px solid rgba(99, 102, 241, 0.45)' 
+                      : '1px solid var(--border-color)',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  justifyContent: 'space-between',
+                  gap: '0.5rem',
+                  transition: 'all 0.2s ease',
+                  boxShadow: isNext ? '0 0 12px rgba(99, 102, 241, 0.2)' : 'none'
+                }}
+              >
+                <div>
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.35rem' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
+                      <span style={{ fontSize: '1.25rem' }}>{prayer.icon}</span>
+                      <div>
+                        <strong style={{ fontSize: '0.9rem', color: 'var(--text-primary)', display: 'block', lineHeight: 1.1 }}>
+                          {prayer.name}
+                        </strong>
+                        <span style={{ fontSize: '0.65rem', color: 'var(--text-muted)' }}>
+                          {prayer.arabicName}
+                        </span>
+                      </div>
+                    </div>
+
+                    {isNext && (
+                      <span className="badge" style={{
+                        fontSize: '0.62rem',
+                        fontWeight: 800,
+                        padding: '0.15rem 0.45rem',
+                        background: 'rgba(99, 102, 241, 0.25)',
+                        color: 'var(--primary-light)',
+                        border: '1px solid rgba(99, 102, 241, 0.4)'
+                      }}>
+                        Next
+                      </span>
+                    )}
+                  </div>
+
+                  <div style={{ fontSize: '0.82rem', fontWeight: 800, color: isDoneToday ? '#10b981' : 'var(--text-primary)', marginBottom: '0.2rem' }}>
+                    {prayer.time}
+                  </div>
+                  <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)', lineHeight: 1.25 }}>
+                    {prayer.rakats} Rak'ats • {prayer.description}
+                  </div>
+                </div>
+
+                <div style={{ display: 'flex', gap: '0.35rem', marginTop: '0.35rem' }}>
+                  <button
+                    type="button"
+                    onClick={() => handleToggleRoutineToday(prayer.routineId)}
+                    className={`btn btn-sm ${isDoneToday ? 'btn-primary' : 'btn-secondary'}`}
+                    style={{
+                      flex: 1,
+                      padding: '0.35rem 0.5rem',
+                      fontSize: '0.72rem',
+                      fontWeight: 700,
+                      gap: '0.25rem',
+                      justifyContent: 'center',
+                      background: isDoneToday ? '#10b981' : undefined,
+                      borderColor: isDoneToday ? '#10b981' : undefined
+                    }}
+                  >
+                    {isDoneToday ? (
+                      <>
+                        <Check size={12} />
+                        <span>Prayed</span>
+                      </>
+                    ) : (
+                      <span>Mark Done</span>
+                    )}
+                  </button>
+
+                  {matchedRoutine && (
+                    <button
+                      type="button"
+                      className="btn btn-ghost btn-sm btn-icon"
+                      onClick={() => handleLaunchRunner(matchedRoutine)}
+                      title="Launch Salah Focus Runner"
+                      style={{ padding: '0.35rem', color: 'var(--text-muted)' }}
+                    >
+                      <Play size={12} fill="currentColor" />
+                    </button>
+                  )}
+                </div>
+              </div>
+            );
+          })}
         </div>
       </div>
 

@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 import { X, Plus, Trash2, Clock, Calendar, Sparkles, Moon } from 'lucide-react';
 import { useApp } from '@/context/AppContext';
 import { calculateMinutesBetween, parseTimeToMinutes, formatDurationHuman } from '@/utils/calculations';
+import { PRAYER_ROUTINES } from '@/utils/seedData';
 
 export const RoutineModal = () => {
   const { data, activeModal, setActiveModal, modalData, addRoutine, updateRoutine, triggerSound } = useApp();
@@ -194,6 +195,51 @@ export const RoutineModal = () => {
         </div>
 
         <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+          {/* Quick Salah Prayer Presets */}
+          <div>
+            <label style={{ display: 'block', fontSize: '0.72rem', fontWeight: 700, color: 'var(--text-muted)', marginBottom: '0.35rem' }}>
+              Quick Daily Prayer Presets (Fajr to Isha)
+            </label>
+            <div style={{ display: 'flex', gap: '0.35rem', flexWrap: 'wrap' }}>
+              {PRAYER_ROUTINES.map((p) => {
+                const isSelected = title === p.name || title === p.title;
+                return (
+                  <button
+                    key={p.id}
+                    type="button"
+                    onClick={() => {
+                      setTitle(p.name);
+                      setCategoryId('spiritual');
+                      setStartTime(p.startTime);
+                      setEndTime(p.endTime);
+                      setDurationMinutes(p.durationMinutes);
+                      setAssignedDays(['daily']);
+                      setDescription(p.description || '');
+                      setIcon('🕌');
+                      setColor('#10b981');
+                      if (p.steps && p.steps.length > 0) {
+                        setSteps(p.steps);
+                      }
+                    }}
+                    style={{
+                      fontSize: '0.72rem',
+                      fontWeight: 700,
+                      padding: '0.25rem 0.55rem',
+                      borderRadius: '8px',
+                      border: isSelected ? '1px solid #10b981' : '1px solid var(--border-color)',
+                      background: isSelected ? 'rgba(16, 185, 129, 0.2)' : 'var(--bg-input)',
+                      color: isSelected ? '#10b981' : 'var(--text-secondary)',
+                      cursor: 'pointer',
+                      transition: 'all 0.15s ease'
+                    }}
+                  >
+                    {p.name.split(' ')[0]} ({p.startTime})
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
           {/* Routine Name */}
           <div>
             <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, marginBottom: '0.35rem' }}>

@@ -19,7 +19,8 @@ import {
   Achievement,
   Challenge,
   Transaction,
-  DEFAULT_TRANSACTIONS
+  DEFAULT_TRANSACTIONS,
+  PRAYER_ROUTINES
 } from '../utils/seedData';
 import {
   calculateDailyProgress,
@@ -725,6 +726,46 @@ export const AppProvider = ({ children }: { children?: React.ReactNode }) => {
     });
   };
 
+  // Feed all 5 daily prayers (Fajr to Isha) into routines
+  const feedPrayerRoutines = () => {
+    setData((prev: any) => {
+      const existingRoutines = (prev.routines || []).filter((r: any) => r.id !== 'rt_maghrib_isha');
+      const existingIds = new Set(existingRoutines.map((r: any) => r.id));
+
+      const updated = existingRoutines.map((r: any) => {
+        const matchingPrayer = PRAYER_ROUTINES.find((p) => p.id === r.id);
+        if (matchingPrayer) {
+          return {
+            ...r,
+            name: matchingPrayer.name,
+            title: matchingPrayer.title,
+            startTime: matchingPrayer.startTime,
+            endTime: matchingPrayer.endTime,
+            durationMinutes: matchingPrayer.durationMinutes,
+            assignedDays: ['daily'],
+            categoryId: 'spiritual',
+            active: true
+          };
+        }
+        return r;
+      });
+
+      PRAYER_ROUTINES.forEach((p) => {
+        if (!existingIds.has(p.id)) {
+          updated.push(p);
+        }
+      });
+
+      updated.sort((a: any, b: any) => (a.startTime || '').localeCompare(b.startTime || ''));
+
+      return recomputeState({
+        ...prev,
+        routines: updated
+      });
+    });
+    triggerSound('level-up');
+  };
+
   const logRoutineTaskExecution = (routineId: string, status: string, metadata: any = {}) => {
     const isDone = status === 'done' || status === 'completed';
     const isLate = status === 'late';
@@ -1248,6 +1289,7 @@ export const AppProvider = ({ children }: { children?: React.ReactNode }) => {
     updateRoutine,
     deleteRoutine,
     toggleRoutineActive,
+    feedPrayerRoutines,
     logRoutineTaskExecution,
     setRoutineStatus,
     // Tasks API

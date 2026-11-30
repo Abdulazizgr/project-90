@@ -1,5 +1,5 @@
 // Storage manager with LocalStorage persistence, JSON export/import and clean scratch reset
-import { getCleanUserData, DEFAULT_TRANSACTIONS } from './seedData';
+import { getCleanUserData, DEFAULT_TRANSACTIONS, PRAYER_ROUTINES } from './seedData';
 
 const STORAGE_KEY = 'project19_management_system_v1';
 
@@ -42,6 +42,35 @@ export const loadDataFromStorage = (profile = {}) => {
         if (!parsed.transactions || !Array.isArray(parsed.transactions)) {
           parsed.transactions = DEFAULT_TRANSACTIONS;
         }
+
+        // Seamlessly feed all 5 daily prayers (Fajr to Isha) into routines
+        if (parsed.routines && Array.isArray(parsed.routines)) {
+          // 1. Remove old combined rt_maghrib_isha if present
+          parsed.routines = parsed.routines.filter((r: any) => r.id !== 'rt_maghrib_isha');
+
+          const existingIds = new Set(parsed.routines.map((r: any) => r.id));
+
+          // 2. Ensure each prayer from Fajr to Isha exists with daily assignment
+          PRAYER_ROUTINES.forEach((pr) => {
+            if (!existingIds.has(pr.id)) {
+              parsed.routines.push(pr);
+            } else {
+              const existing = parsed.routines.find((r: any) => r.id === pr.id);
+              if (existing) {
+                if (!existing.assignedDays || !existing.assignedDays.includes('daily')) {
+                  existing.assignedDays = ['daily'];
+                }
+                if (!existing.categoryId) {
+                  existing.categoryId = 'spiritual';
+                }
+              }
+            }
+          });
+
+          // 3. Sort routines chronologically by startTime
+          parsed.routines.sort((a: any, b: any) => (a.startTime || '').localeCompare(b.startTime || ''));
+        }
+
         return parsed;
       }
     }

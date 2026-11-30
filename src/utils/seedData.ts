@@ -226,7 +226,7 @@ export const calculateMinutesBetween = (startTime: string, endTime: string): num
   return Math.max(0, endMinutes - startMinutes);
 };
 
-export const DEFAULT_ROUTINES: Routine[] = [
+export const PRAYER_ROUTINES: Routine[] = [
   {
     id: 'rt_fajr',
     name: 'Fajr Prayer & Quran',
@@ -236,13 +236,81 @@ export const DEFAULT_ROUTINES: Routine[] = [
     endTime: '05:45',
     durationMinutes: 45,
     assignedDays: ['daily'],
-    description: 'Fajr in congregation and morning Quran contemplation',
+    description: 'Fajr prayer in congregation, morning Adhkar, and Quran Tilawat',
     active: true,
     steps: [
-      { id: 'st_f1', title: 'Fajr prayer with khushu in congregation', durationMinutes: 25 },
+      { id: 'st_f1', title: 'Fajr prayer with Khushu in congregation', durationMinutes: 25 },
       { id: 'st_f2', title: 'Morning Adhkar & Quran Tilawat', durationMinutes: 20 }
     ]
   },
+  {
+    id: 'rt_dhuhr',
+    name: 'Dhuhr Prayer',
+    title: 'Dhuhr Prayer',
+    categoryId: 'spiritual',
+    startTime: '12:30',
+    endTime: '13:00',
+    durationMinutes: 30,
+    assignedDays: ['daily'],
+    description: 'Dhuhr prayer in congregation, Sunnah prayers, and midday Dhikr',
+    active: true,
+    steps: [
+      { id: 'st_d1', title: 'Sunnah prayers & Wudu renewal', durationMinutes: 10 },
+      { id: 'st_d2', title: 'Dhuhr Salah in congregation & Dhikr', durationMinutes: 20 }
+    ]
+  },
+  {
+    id: 'rt_asr',
+    name: 'Asr Prayer',
+    title: 'Asr Prayer',
+    categoryId: 'spiritual',
+    startTime: '15:45',
+    endTime: '16:15',
+    durationMinutes: 30,
+    assignedDays: ['daily'],
+    description: 'Asr prayer on time with Khushu and afternoon Adhkar',
+    active: true,
+    steps: [
+      { id: 'st_a1', title: 'Asr Salah with Khushu in congregation', durationMinutes: 20 },
+      { id: 'st_a2', title: 'Afternoon Adhkar & Istighfar', durationMinutes: 10 }
+    ]
+  },
+  {
+    id: 'rt_maghrib',
+    name: 'Maghrib Prayer & Adhkar',
+    title: 'Maghrib Prayer & Adhkar',
+    categoryId: 'spiritual',
+    startTime: '18:15',
+    endTime: '18:45',
+    durationMinutes: 30,
+    assignedDays: ['daily'],
+    description: 'Maghrib prayer at sunset, Sunnah, and evening Adhkar',
+    active: true,
+    steps: [
+      { id: 'st_m1', title: 'Maghrib Salah in congregation', durationMinutes: 20 },
+      { id: 'st_m2', title: 'Sunnah prayer & Evening Adhkar', durationMinutes: 10 }
+    ]
+  },
+  {
+    id: 'rt_isha',
+    name: 'Isha & Witr Prayer',
+    title: 'Isha & Witr Prayer',
+    categoryId: 'spiritual',
+    startTime: '19:45',
+    endTime: '20:30',
+    durationMinutes: 45,
+    assignedDays: ['daily'],
+    description: 'Isha prayer in congregation, Witr prayer, and nighttime Quran reflection',
+    active: true,
+    steps: [
+      { id: 'st_i1', title: 'Isha Salah in congregation', durationMinutes: 25 },
+      { id: 'st_i2', title: 'Shaf\'a, Witr prayer & Night Quran recitation', durationMinutes: 20 }
+    ]
+  }
+];
+
+export const DEFAULT_ROUTINES: Routine[] = [
+  PRAYER_ROUTINES[0], // Fajr Prayer & Quran (05:00 - 05:45, daily)
   {
     id: 'rt_morning_walk',
     name: 'Morning Walk & Cold Shower',
@@ -271,16 +339,17 @@ export const DEFAULT_ROUTINES: Routine[] = [
       { id: 'st_r2', title: 'Code reviews and testing verification', durationMinutes: 60 }
     ]
   },
+  PRAYER_ROUTINES[1], // Dhuhr Prayer (12:30 - 13:00, daily)
   {
-    id: 'rt_dhuhr',
-    name: 'Dhuhr Prayer & Lunch',
-    title: 'Dhuhr Prayer & Lunch',
-    categoryId: 'spiritual',
-    startTime: '12:30',
-    endTime: '13:30',
-    durationMinutes: 60,
+    id: 'rt_lunch',
+    name: 'Lunch & Midday Recharge',
+    title: 'Lunch & Midday Recharge',
+    categoryId: 'personal',
+    startTime: '13:00',
+    endTime: '13:45',
+    durationMinutes: 45,
     assignedDays: ['daily'],
-    description: 'Dhuhr prayer and mindful meal',
+    description: 'Mindful nutritious meal and short mental break',
     active: true
   },
   {
@@ -288,13 +357,14 @@ export const DEFAULT_ROUTINES: Routine[] = [
     name: 'RHIZAN Technical Implementation',
     title: 'RHIZAN Technical Implementation',
     categoryId: 'career',
-    startTime: '13:30',
-    endTime: '16:00',
-    durationMinutes: 150,
+    startTime: '13:45',
+    endTime: '15:45',
+    durationMinutes: 120,
     assignedDays: ['mon', 'tue', 'wed', 'thu', 'fri', 'sat'],
     description: 'Component architecture, testing, and system integration',
     active: true
   },
+  PRAYER_ROUTINES[2], // Asr Prayer (15:45 - 16:15, daily)
   {
     id: 'rt_learning',
     name: 'Technical Mastery & Deep Dive',
@@ -313,41 +383,31 @@ export const DEFAULT_ROUTINES: Routine[] = [
     title: 'Gym & Strength Session',
     categoryId: 'fitness',
     startTime: '17:00',
-    endTime: '18:30',
-    durationMinutes: 90,
+    endTime: '18:15',
+    durationMinutes: 75,
     assignedDays: ['tue', 'thu', 'sat'],
     description: 'Weight training, strength circuit, and 1L hydration',
     active: true,
     steps: [
       { id: 'st_gym_1', title: 'Warmup & dynamic mobility', durationMinutes: 10 },
-      { id: 'st_gym_2', title: 'Compound lifts & resistance training', durationMinutes: 65 },
+      { id: 'st_gym_2', title: 'Compound lifts & resistance training', durationMinutes: 50 },
       { id: 'st_gym_3', title: 'Cool down, stretching & hydration', durationMinutes: 15 }
     ]
   },
+  PRAYER_ROUTINES[3], // Maghrib Prayer & Adhkar (18:15 - 18:45, daily)
   {
     id: 'rt_english',
     name: 'English Communication Practice',
     title: 'English Communication Practice',
     categoryId: 'english',
-    startTime: '18:00',
-    endTime: '18:45',
+    startTime: '18:50',
+    endTime: '19:35',
     durationMinutes: 45,
     assignedDays: ['mon', 'wed', 'fri'],
     description: 'Structured speaking exercises and technical listening comprehension',
     active: true
   },
-  {
-    id: 'rt_maghrib_isha',
-    name: 'Maghrib & Isha Prayers',
-    title: 'Maghrib & Isha Prayers',
-    categoryId: 'spiritual',
-    startTime: '18:45',
-    endTime: '20:00',
-    durationMinutes: 75,
-    assignedDays: ['daily'],
-    description: 'Congregational evening prayers and reflection',
-    active: true
-  },
+  PRAYER_ROUTINES[4], // Isha & Witr Prayer (19:45 - 20:30, daily)
   {
     id: 'rt_reading_reset',
     name: 'Reading & Night Reset',

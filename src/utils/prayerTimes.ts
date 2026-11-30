@@ -1,14 +1,90 @@
-// Islamic Salah Prayer Times calculation utility (Riyadh / Standard Calculation)
+// Islamic Salah Prayer Times calculation utility (Addis Ababa / East Africa Time UTC+3)
+
+export interface PrayerFeedItem {
+  id: string;
+  name: string;
+  arabicName: string;
+  time: string;
+  hours: number;
+  minutes: number;
+  icon: string;
+  routineId: string;
+  rakats: number;
+  description: string;
+}
+
+export const FIVE_DAILY_PRAYERS: PrayerFeedItem[] = [
+  { 
+    id: 'fajr', 
+    name: 'Fajr', 
+    arabicName: 'الفجر',
+    time: '05:00 AM', 
+    hours: 5, 
+    minutes: 0, 
+    icon: '🌅', 
+    routineId: 'rt_fajr',
+    rakats: 2,
+    description: 'Dawn prayer & morning Quran recitation'
+  },
+  { 
+    id: 'dhuhr', 
+    name: 'Dhuhr', 
+    arabicName: 'الظهر',
+    time: '12:30 PM', 
+    hours: 12, 
+    minutes: 30, 
+    icon: '☀️', 
+    routineId: 'rt_dhuhr',
+    rakats: 4,
+    description: 'Midday prayer in congregation & Sunnah'
+  },
+  { 
+    id: 'asr', 
+    name: 'Asr', 
+    arabicName: 'العصر',
+    time: '03:45 PM', 
+    hours: 15, 
+    minutes: 45, 
+    icon: '🌤️', 
+    routineId: 'rt_asr',
+    rakats: 4,
+    description: 'Afternoon prayer & remembrance'
+  },
+  { 
+    id: 'maghrib', 
+    name: 'Maghrib', 
+    arabicName: 'المغرب',
+    time: '06:18 PM', 
+    hours: 18, 
+    minutes: 18, 
+    icon: '🌇', 
+    routineId: 'rt_maghrib',
+    rakats: 3,
+    description: 'Sunset prayer & evening Adhkar'
+  },
+  { 
+    id: 'isha', 
+    name: 'Isha', 
+    arabicName: 'العشاء',
+    time: '07:45 PM', 
+    hours: 19, 
+    minutes: 45, 
+    icon: '🌙', 
+    routineId: 'rt_isha',
+    rakats: 4,
+    description: 'Night prayer, Shaf\'a & Witr'
+  }
+];
 
 export const getPrayerTimes = (date = new Date()) => {
   // Approximate standard times for display and countdown
   const baseTimes = [
-    { id: 'fajr', name: 'Fajr', time: '04:35 AM', hours: 4, minutes: 35, icon: '🌅' },
-    { id: 'sunrise', name: 'Sunrise', time: '05:52 AM', hours: 5, minutes: 52, icon: '☀️' },
-    { id: 'dhuhr', name: 'Dhuhr', time: '11:58 AM', hours: 11, minutes: 58, icon: '☀️' },
-    { id: 'asr', name: 'Asr', time: '03:26 PM', hours: 15, minutes: 26, icon: '🌤️' },
-    { id: 'maghrib', name: 'Maghrib', time: '06:05 PM', hours: 18, minutes: 5, icon: '🌇' },
-    { id: 'isha', name: 'Isha', time: '07:35 PM', hours: 19, minutes: 35, icon: '🌙' }
+    { id: 'fajr', name: 'Fajr', time: '05:00 AM', hours: 5, minutes: 0, icon: '🌅', routineId: 'rt_fajr' },
+    { id: 'sunrise', name: 'Sunrise', time: '06:15 AM', hours: 6, minutes: 15, icon: '☀️', routineId: '' },
+    { id: 'dhuhr', name: 'Dhuhr', time: '12:30 PM', hours: 12, minutes: 30, icon: '☀️', routineId: 'rt_dhuhr' },
+    { id: 'asr', name: 'Asr', time: '03:45 PM', hours: 15, minutes: 45, icon: '🌤️', routineId: 'rt_asr' },
+    { id: 'maghrib', name: 'Maghrib', time: '06:18 PM', hours: 18, minutes: 18, icon: '🌇', routineId: 'rt_maghrib' },
+    { id: 'isha', name: 'Isha', time: '07:45 PM', hours: 19, minutes: 45, icon: '🌙', routineId: 'rt_isha' }
   ];
 
   const now = new Date();
@@ -38,6 +114,7 @@ export const getPrayerTimes = (date = new Date()) => {
 
   return {
     prayers: baseTimes,
+    fivePrayers: FIVE_DAILY_PRAYERS,
     nextPrayer,
     countdownFormatted
   };
