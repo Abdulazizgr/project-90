@@ -4,7 +4,7 @@ import React, { useState, useEffect } from 'react';
 import { X, Plus, Trash2, Clock, Calendar, Sparkles, Moon } from 'lucide-react';
 import { useApp } from '@/context/AppContext';
 import { calculateMinutesBetween, parseTimeToMinutes, formatDurationHuman } from '@/utils/calculations';
-import { PRAYER_ROUTINES } from '@/utils/seedData';
+import { PRAYER_ROUTINES, SPIRITUAL_DAILY_ROUTINES } from '@/utils/seedData';
 
 export const RoutineModal = () => {
   const { data, activeModal, setActiveModal, modalData, addRoutine, updateRoutine, triggerSound } = useApp();
@@ -195,14 +195,19 @@ export const RoutineModal = () => {
         </div>
 
         <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-          {/* Quick Salah Prayer Presets */}
+          {/* Quick Salah & Adhkar Presets */}
           <div>
             <label style={{ display: 'block', fontSize: '0.72rem', fontWeight: 700, color: 'var(--text-muted)', marginBottom: '0.35rem' }}>
-              Quick Daily Prayer Presets (Fajr to Isha)
+              Quick Daily Prayer & Adhkar Presets (All Days)
             </label>
             <div style={{ display: 'flex', gap: '0.35rem', flexWrap: 'wrap' }}>
-              {PRAYER_ROUTINES.map((p) => {
+              {SPIRITUAL_DAILY_ROUTINES.map((p) => {
                 const isSelected = title === p.name || title === p.title;
+                const shortLabel = p.id === 'rt_morning_adhkar' 
+                  ? '🌅 M. Adhkar' 
+                  : p.id === 'rt_evening_adhkar' 
+                    ? '🌇 E. Adhkar' 
+                    : p.name.split(' ')[0];
                 return (
                   <button
                     key={p.id}
@@ -215,7 +220,7 @@ export const RoutineModal = () => {
                       setDurationMinutes(p.durationMinutes);
                       setAssignedDays(['daily']);
                       setDescription(p.description || '');
-                      setIcon('🕌');
+                      setIcon(p.id.includes('adhkar') ? '📿' : '🕌');
                       setColor('#10b981');
                       if (p.steps && p.steps.length > 0) {
                         setSteps(p.steps);
@@ -233,7 +238,7 @@ export const RoutineModal = () => {
                       transition: 'all 0.15s ease'
                     }}
                   >
-                    {p.name.split(' ')[0]} ({p.startTime})
+                    {shortLabel} ({p.startTime})
                   </button>
                 );
               })}

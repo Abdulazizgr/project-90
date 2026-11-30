@@ -18,7 +18,7 @@ import {
 } from 'lucide-react';
 import { useApp } from '@/context/AppContext';
 import { isRoutineScheduledForDay, getDayKeyFromDateStr, formatDurationHuman } from '@/utils/calculations';
-import { getPrayerTimes, FIVE_DAILY_PRAYERS } from '@/utils/prayerTimes';
+import { getPrayerTimes, FIVE_DAILY_PRAYERS, DAILY_ADHKAR_ITEMS } from '@/utils/prayerTimes';
 
 export const RoutinesView = () => {
   const { 
@@ -40,6 +40,17 @@ export const RoutinesView = () => {
 
   const [justSynced, setJustSynced] = useState(false);
   const prayerTimesInfo = useMemo(() => getPrayerTimes(), []);
+
+  // 7 Daily Spiritual Milestones in Chronological Order (Fajr, Morning Adhkar, Dhuhr, Asr, Evening Adhkar, Maghrib, Isha)
+  const spiritualFeedItems = useMemo(() => [
+    { ...FIVE_DAILY_PRAYERS[0], isAdhkar: false }, // Fajr (05:00 AM)
+    { ...DAILY_ADHKAR_ITEMS[0], isAdhkar: true, rakats: undefined }, // Morning Adhkar (05:40 AM)
+    { ...FIVE_DAILY_PRAYERS[1], isAdhkar: false }, // Dhuhr (12:30 PM)
+    { ...FIVE_DAILY_PRAYERS[2], isAdhkar: false }, // Asr (03:45 PM)
+    { ...DAILY_ADHKAR_ITEMS[1], isAdhkar: true, rakats: undefined }, // Evening Adhkar (04:15 PM)
+    { ...FIVE_DAILY_PRAYERS[3], isAdhkar: false }, // Maghrib (06:18 PM)
+    { ...FIVE_DAILY_PRAYERS[4], isAdhkar: false }, // Isha (07:45 PM)
+  ], []);
 
   // Filters
   const [activeFilter, setActiveFilter] = useState<'today' | 'all'>('today');
@@ -123,7 +134,7 @@ export const RoutinesView = () => {
         </div>
       </div>
 
-      {/* 5 Daily Prayers Feed (Fajr to Isha) */}
+      {/* 5 Daily Prayers & Adhkar Feed (Fajr to Isha + Morning & Evening Adhkar) */}
       <div className="card" style={{
         padding: '1.25rem',
         marginBottom: '1.25rem',
@@ -138,7 +149,7 @@ export const RoutinesView = () => {
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
               <span style={{ fontSize: '1.25rem' }}>🕌</span>
               <h2 style={{ fontSize: '1.15rem', fontWeight: 800, margin: 0, color: 'var(--text-primary)' }}>
-                Daily Salah Feed
+                Daily Salah & Adhkar Feed
               </h2>
               <span className="badge" style={{
                 fontSize: '0.7rem',
@@ -147,11 +158,11 @@ export const RoutinesView = () => {
                 color: '#10b981',
                 border: '1px solid rgba(16, 185, 129, 0.3)'
               }}>
-                Fajr to Isha • 5 Daily Prayers
+                Fajr to Isha + Adhkar • 7 Spiritual Milestones
               </span>
             </div>
             <p style={{ fontSize: '0.76rem', color: 'var(--text-muted)', margin: '0.2rem 0 0 0' }}>
-              Scheduled daily routines for your 5 obligatory prayers in congregation with Adhkar & Quran
+              5 daily prayers in congregation & morning/evening prophetic Adhkar scheduled for all days
             </p>
           </div>
 
@@ -171,29 +182,29 @@ export const RoutinesView = () => {
                 background: justSynced ? 'rgba(16, 185, 129, 0.2)' : undefined,
                 color: justSynced ? '#10b981' : undefined
               }}
-              title="Feed / Re-sync all 5 daily prayers into routines"
+              title="Feed / Re-sync all 5 daily prayers and Morning/Evening Adhkar into routines"
             >
               <Sparkles size={14} color={justSynced ? '#10b981' : 'var(--primary-light)'} />
-              <span>{justSynced ? 'Prayers Fed!' : 'Feed All Prayers'}</span>
+              <span>{justSynced ? 'Salah & Adhkar Fed!' : 'Feed Salah & Adhkar'}</span>
             </button>
           </div>
         </div>
 
-        {/* 5 Prayers Grid / Mobile-friendly layout */}
+        {/* 7 Spiritual Routines Grid (Prayers + Morning/Evening Adhkar) */}
         <div style={{
           display: 'grid',
           gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 150px), 1fr))',
           gap: '0.75rem'
         }}>
-          {FIVE_DAILY_PRAYERS.map((prayer) => {
-            const isNext = prayerTimesInfo.nextPrayer?.id === prayer.id;
-            const log = todayLogs[prayer.routineId] || {};
+          {spiritualFeedItems.map((item) => {
+            const isNext = !item.isAdhkar && prayerTimesInfo.nextPrayer?.id === item.id;
+            const log = todayLogs[item.routineId] || {};
             const isDoneToday = log.completed || log.status === 'done' || log.status === 'completed';
-            const matchedRoutine = routines.find((r: any) => r.id === prayer.routineId);
+            const matchedRoutine = routines.find((r: any) => r.id === item.routineId);
 
             return (
               <div
-                key={prayer.id}
+                key={item.id}
                 style={{
                   padding: '0.85rem 0.95rem',
                   borderRadius: '14px',
@@ -201,12 +212,16 @@ export const RoutinesView = () => {
                     ? 'rgba(16, 185, 129, 0.12)' 
                     : isNext 
                       ? 'rgba(99, 102, 241, 0.12)' 
-                      : 'var(--bg-input)',
+                      : item.isAdhkar
+                        ? 'rgba(245, 158, 11, 0.05)'
+                        : 'var(--bg-input)',
                   border: isDoneToday 
                     ? '1px solid rgba(16, 185, 129, 0.35)' 
                     : isNext 
                       ? '1px solid rgba(99, 102, 241, 0.45)' 
-                      : '1px solid var(--border-color)',
+                      : item.isAdhkar
+                        ? '1px solid rgba(245, 158, 11, 0.25)'
+                        : '1px solid var(--border-color)',
                   display: 'flex',
                   flexDirection: 'column',
                   justifyContent: 'space-between',
@@ -218,13 +233,13 @@ export const RoutinesView = () => {
                 <div>
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.35rem' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
-                      <span style={{ fontSize: '1.25rem' }}>{prayer.icon}</span>
+                      <span style={{ fontSize: '1.25rem' }}>{item.icon}</span>
                       <div>
                         <strong style={{ fontSize: '0.9rem', color: 'var(--text-primary)', display: 'block', lineHeight: 1.1 }}>
-                          {prayer.name}
+                          {item.name}
                         </strong>
                         <span style={{ fontSize: '0.65rem', color: 'var(--text-muted)' }}>
-                          {prayer.arabicName}
+                          {item.arabicName}
                         </span>
                       </div>
                     </div>
@@ -241,20 +256,33 @@ export const RoutinesView = () => {
                         Next
                       </span>
                     )}
+
+                    {item.isAdhkar && (
+                      <span className="badge" style={{
+                        fontSize: '0.62rem',
+                        fontWeight: 800,
+                        padding: '0.15rem 0.45rem',
+                        background: 'rgba(245, 158, 11, 0.15)',
+                        color: '#f59e0b',
+                        border: '1px solid rgba(245, 158, 11, 0.3)'
+                      }}>
+                        Adhkar
+                      </span>
+                    )}
                   </div>
 
                   <div style={{ fontSize: '0.82rem', fontWeight: 800, color: isDoneToday ? '#10b981' : 'var(--text-primary)', marginBottom: '0.2rem' }}>
-                    {prayer.time}
+                    {item.time}
                   </div>
                   <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)', lineHeight: 1.25 }}>
-                    {prayer.rakats} Rak'ats • {prayer.description}
+                    {item.isAdhkar ? item.description : `${item.rakats} Rak'ats • ${item.description}`}
                   </div>
                 </div>
 
                 <div style={{ display: 'flex', gap: '0.35rem', marginTop: '0.35rem' }}>
                   <button
                     type="button"
-                    onClick={() => handleToggleRoutineToday(prayer.routineId)}
+                    onClick={() => handleToggleRoutineToday(item.routineId)}
                     className={`btn btn-sm ${isDoneToday ? 'btn-primary' : 'btn-secondary'}`}
                     style={{
                       flex: 1,
@@ -270,10 +298,10 @@ export const RoutinesView = () => {
                     {isDoneToday ? (
                       <>
                         <Check size={12} />
-                        <span>Prayed</span>
+                        <span>{item.isAdhkar ? 'Recited' : 'Prayed'}</span>
                       </>
                     ) : (
-                      <span>Mark Done</span>
+                      <span>{item.isAdhkar ? 'Mark Recited' : 'Mark Done'}</span>
                     )}
                   </button>
 
@@ -282,7 +310,7 @@ export const RoutinesView = () => {
                       type="button"
                       className="btn btn-ghost btn-sm btn-icon"
                       onClick={() => handleLaunchRunner(matchedRoutine)}
-                      title="Launch Salah Focus Runner"
+                      title={`Launch ${item.name} Focus Runner`}
                       style={{ padding: '0.35rem', color: 'var(--text-muted)' }}
                     >
                       <Play size={12} fill="currentColor" />

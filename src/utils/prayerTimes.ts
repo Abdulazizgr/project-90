@@ -76,6 +76,46 @@ export const FIVE_DAILY_PRAYERS: PrayerFeedItem[] = [
   }
 ];
 
+export interface AdhkarFeedItem {
+  id: string;
+  name: string;
+  arabicName: string;
+  time: string;
+  hours: number;
+  minutes: number;
+  icon: string;
+  routineId: string;
+  description: string;
+  period: 'morning' | 'evening';
+}
+
+export const DAILY_ADHKAR_ITEMS: AdhkarFeedItem[] = [
+  {
+    id: 'morning_adhkar',
+    name: 'Morning Adhkar',
+    arabicName: 'أذكار الصباح',
+    time: '05:40 AM',
+    hours: 5,
+    minutes: 40,
+    icon: '🌅',
+    routineId: 'rt_morning_adhkar',
+    period: 'morning',
+    description: 'Ayat al-Kursi, Mu\'awwidhat 3x, Sayyid al-Istighfar & morning protection'
+  },
+  {
+    id: 'evening_adhkar',
+    name: 'Evening Adhkar',
+    arabicName: 'أذكار المساء',
+    time: '04:15 PM',
+    hours: 16,
+    minutes: 15,
+    icon: '🌇',
+    routineId: 'rt_evening_adhkar',
+    period: 'evening',
+    description: 'Post-Asr evening supplications, Mu\'awwidhat 3x & spiritual fortress'
+  }
+];
+
 export const getPrayerTimes = (date = new Date()) => {
   // Approximate standard times for display and countdown
   const baseTimes = [

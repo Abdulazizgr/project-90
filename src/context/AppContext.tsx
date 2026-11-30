@@ -20,7 +20,9 @@ import {
   Challenge,
   Transaction,
   DEFAULT_TRANSACTIONS,
-  PRAYER_ROUTINES
+  PRAYER_ROUTINES,
+  ADHKAR_ROUTINES,
+  SPIRITUAL_DAILY_ROUTINES
 } from '../utils/seedData';
 import {
   calculateDailyProgress,
@@ -726,22 +728,22 @@ export const AppProvider = ({ children }: { children?: React.ReactNode }) => {
     });
   };
 
-  // Feed all 5 daily prayers (Fajr to Isha) into routines
+  // Feed all 5 daily prayers (Fajr to Isha) and Morning & Evening Adhkar into routines
   const feedPrayerRoutines = () => {
     setData((prev: any) => {
       const existingRoutines = (prev.routines || []).filter((r: any) => r.id !== 'rt_maghrib_isha');
       const existingIds = new Set(existingRoutines.map((r: any) => r.id));
 
       const updated = existingRoutines.map((r: any) => {
-        const matchingPrayer = PRAYER_ROUTINES.find((p) => p.id === r.id);
-        if (matchingPrayer) {
+        const matchingSpiritual = SPIRITUAL_DAILY_ROUTINES.find((p) => p.id === r.id);
+        if (matchingSpiritual) {
           return {
             ...r,
-            name: matchingPrayer.name,
-            title: matchingPrayer.title,
-            startTime: matchingPrayer.startTime,
-            endTime: matchingPrayer.endTime,
-            durationMinutes: matchingPrayer.durationMinutes,
+            name: matchingSpiritual.name,
+            title: matchingSpiritual.title,
+            startTime: matchingSpiritual.startTime,
+            endTime: matchingSpiritual.endTime,
+            durationMinutes: matchingSpiritual.durationMinutes,
             assignedDays: ['daily'],
             categoryId: 'spiritual',
             active: true
@@ -750,7 +752,7 @@ export const AppProvider = ({ children }: { children?: React.ReactNode }) => {
         return r;
       });
 
-      PRAYER_ROUTINES.forEach((p) => {
+      SPIRITUAL_DAILY_ROUTINES.forEach((p) => {
         if (!existingIds.has(p.id)) {
           updated.push(p);
         }

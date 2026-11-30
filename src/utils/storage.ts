@@ -1,5 +1,5 @@
 // Storage manager with LocalStorage persistence, JSON export/import and clean scratch reset
-import { getCleanUserData, DEFAULT_TRANSACTIONS, PRAYER_ROUTINES } from './seedData';
+import { getCleanUserData, DEFAULT_TRANSACTIONS, SPIRITUAL_DAILY_ROUTINES } from './seedData';
 
 const STORAGE_KEY = 'project19_management_system_v1';
 
@@ -43,19 +43,19 @@ export const loadDataFromStorage = (profile = {}) => {
           parsed.transactions = DEFAULT_TRANSACTIONS;
         }
 
-        // Seamlessly feed all 5 daily prayers (Fajr to Isha) into routines
+        // Seamlessly feed all 5 daily prayers (Fajr to Isha) and Morning & Evening Adhkar into routines
         if (parsed.routines && Array.isArray(parsed.routines)) {
           // 1. Remove old combined rt_maghrib_isha if present
           parsed.routines = parsed.routines.filter((r: any) => r.id !== 'rt_maghrib_isha');
 
           const existingIds = new Set(parsed.routines.map((r: any) => r.id));
 
-          // 2. Ensure each prayer from Fajr to Isha exists with daily assignment
-          PRAYER_ROUTINES.forEach((pr) => {
-            if (!existingIds.has(pr.id)) {
-              parsed.routines.push(pr);
+          // 2. Ensure each spiritual routine (Fajr to Isha + Morning & Evening Adhkar) exists with daily assignment
+          SPIRITUAL_DAILY_ROUTINES.forEach((sr) => {
+            if (!existingIds.has(sr.id)) {
+              parsed.routines.push(sr);
             } else {
-              const existing = parsed.routines.find((r: any) => r.id === pr.id);
+              const existing = parsed.routines.find((r: any) => r.id === sr.id);
               if (existing) {
                 if (!existing.assignedDays || !existing.assignedDays.includes('daily')) {
                   existing.assignedDays = ['daily'];
