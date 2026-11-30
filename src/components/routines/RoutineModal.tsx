@@ -4,7 +4,7 @@ import React, { useState, useEffect } from 'react';
 import { X, Plus, Trash2, Clock, Calendar, Sparkles, Moon } from 'lucide-react';
 import { useApp } from '@/context/AppContext';
 import { calculateMinutesBetween, parseTimeToMinutes, formatDurationHuman, formatTime12h, formatTimeRange12h } from '@/utils/calculations';
-import { PRAYER_ROUTINES, SPIRITUAL_DAILY_ROUTINES } from '@/utils/seedData';
+import { PRAYER_ROUTINES, SPIRITUAL_DAILY_ROUTINES, CORE_WORK_ROUTINES } from '@/utils/seedData';
 
 export const RoutineModal = () => {
   const { data, activeModal, setActiveModal, modalData, addRoutine, updateRoutine, triggerSound } = useApp();
@@ -242,6 +242,51 @@ export const RoutineModal = () => {
                   </button>
                 );
               })}
+            </div>
+
+            {/* Quick Core Work Presets */}
+            <div style={{ marginTop: '0.45rem' }}>
+              <label style={{ display: 'block', fontSize: '0.72rem', fontWeight: 700, color: 'var(--text-muted)', marginBottom: '0.35rem' }}>
+                Quick Core Work Presets (Mon/Wed/Fri = A • Tue/Thu/Sat = B)
+              </label>
+              <div style={{ display: 'flex', gap: '0.35rem', flexWrap: 'wrap' }}>
+                {CORE_WORK_ROUTINES.map((cw) => {
+                  const isSelected = title === cw.name || title === cw.title;
+                  return (
+                    <button
+                      key={cw.id}
+                      type="button"
+                      onClick={() => {
+                        setTitle(cw.name);
+                        setCategoryId('career');
+                        setStartTime(cw.startTime);
+                        setEndTime(cw.endTime);
+                        setDurationMinutes(cw.durationMinutes);
+                        setAssignedDays([...(cw.assignedDays || [])]);
+                        setDescription(cw.description || '');
+                        setIcon('💻');
+                        setColor('#3b82f6');
+                        if (cw.steps && cw.steps.length > 0) {
+                          setSteps(cw.steps);
+                        }
+                      }}
+                      style={{
+                        fontSize: '0.72rem',
+                        fontWeight: 700,
+                        padding: '0.25rem 0.55rem',
+                        borderRadius: '8px',
+                        border: isSelected ? '1px solid #3b82f6' : '1px solid var(--border-color)',
+                        background: isSelected ? 'rgba(59, 130, 246, 0.2)' : 'var(--bg-input)',
+                        color: isSelected ? '#3b82f6' : 'var(--text-secondary)',
+                        cursor: 'pointer',
+                        transition: 'all 0.15s ease'
+                      }}
+                    >
+                      {cw.name} ({cw.assignedDays.map(d => d.toUpperCase()).join('/')})
+                    </button>
+                  );
+                })}
+              </div>
             </div>
           </div>
 

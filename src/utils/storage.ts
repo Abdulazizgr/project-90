@@ -1,5 +1,5 @@
 // Storage manager with LocalStorage persistence, JSON export/import and clean scratch reset
-import { getCleanUserData, DEFAULT_TRANSACTIONS, SPIRITUAL_DAILY_ROUTINES } from './seedData';
+import { getCleanUserData, DEFAULT_TRANSACTIONS, SPIRITUAL_DAILY_ROUTINES, CORE_WORK_ROUTINES } from './seedData';
 
 const STORAGE_KEY = 'project19_management_system_v1';
 
@@ -43,10 +43,14 @@ export const loadDataFromStorage = (profile = {}) => {
           parsed.transactions = DEFAULT_TRANSACTIONS;
         }
 
-        // Seamlessly feed all 5 daily prayers (Fajr to Isha) and Morning & Evening Adhkar into routines
+        // Seamlessly feed all 5 daily prayers (Fajr to Isha), Morning & Evening Adhkar, and Core Work routines (1A-3A, 1B-3B)
         if (parsed.routines && Array.isArray(parsed.routines)) {
-          // 1. Remove old combined rt_maghrib_isha if present
-          parsed.routines = parsed.routines.filter((r: any) => r.id !== 'rt_maghrib_isha');
+          // 1. Remove old combined rt_maghrib_isha and legacy sprints if present
+          parsed.routines = parsed.routines.filter((r: any) => 
+            r.id !== 'rt_maghrib_isha' && 
+            r.id !== 'rt_rhizan_sprint_1' && 
+            r.id !== 'rt_rhizan_sprint_2'
+          );
 
           const existingIds = new Set(parsed.routines.map((r: any) => r.id));
 
@@ -67,7 +71,14 @@ export const loadDataFromStorage = (profile = {}) => {
             }
           });
 
-          // 3. Sort routines chronologically by startTime
+          // 3. Ensure Core Work routines (Core Work 1A, 2A, 3A and 1B, 2B, 3B) exist
+          CORE_WORK_ROUTINES.forEach((cw) => {
+            if (!existingIds.has(cw.id)) {
+              parsed.routines.push(cw);
+            }
+          });
+
+          // 4. Sort routines chronologically by startTime
           parsed.routines.sort((a: any, b: any) => (a.startTime || '').localeCompare(b.startTime || ''));
         }
 

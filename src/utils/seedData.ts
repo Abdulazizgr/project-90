@@ -346,6 +346,107 @@ export const ADHKAR_ROUTINES: Routine[] = [
   }
 ];
 
+export const CORE_WORK_ROUTINES: Routine[] = [
+  // Monday, Wednesday, Friday (Core Work A)
+  {
+    id: 'rt_core_work_1_a',
+    name: 'Core Work 1A',
+    title: 'Core Work 1A',
+    categoryId: 'career',
+    startTime: '06:15',
+    endTime: '12:30',
+    durationMinutes: 375,
+    assignedDays: ['mon', 'wed', 'fri'],
+    description: 'First core work block (after Fajr till Dhuhr)',
+    active: true,
+    steps: [
+      { id: 'st_cw1a_1', title: 'Deep focus execution & high-priority deliverables', durationMinutes: 240 },
+      { id: 'st_cw1a_2', title: 'Testing, verification & documentation', durationMinutes: 135 }
+    ]
+  },
+  {
+    id: 'rt_core_work_2_a',
+    name: 'Core Work 2A',
+    title: 'Core Work 2A',
+    categoryId: 'career',
+    startTime: '13:00',
+    endTime: '15:45',
+    durationMinutes: 165,
+    assignedDays: ['mon', 'wed', 'fri'],
+    description: 'Second core work block (after Dhuhr till Asr)',
+    active: true,
+    steps: [
+      { id: 'st_cw2a_1', title: 'Technical implementation & problem solving', durationMinutes: 120 },
+      { id: 'st_cw2a_2', title: 'Code sync & status review', durationMinutes: 45 }
+    ]
+  },
+  {
+    id: 'rt_core_work_3_a',
+    name: 'Core Work 3A',
+    title: 'Core Work 3A',
+    categoryId: 'career',
+    startTime: '16:45',
+    endTime: '19:45',
+    durationMinutes: 180,
+    assignedDays: ['mon', 'wed', 'fri'],
+    description: 'Third core work block (after Asr till Isha)',
+    active: true,
+    steps: [
+      { id: 'st_cw3a_1', title: 'Architecture, refactoring & review', durationMinutes: 120 },
+      { id: 'st_cw3a_2', title: 'Day wrap-up & tomorrow alignment', durationMinutes: 60 }
+    ]
+  },
+  // Tuesday, Thursday, Saturday (Core Work B)
+  {
+    id: 'rt_core_work_1_b',
+    name: 'Core Work 1B',
+    title: 'Core Work 1B',
+    categoryId: 'career',
+    startTime: '06:15',
+    endTime: '12:30',
+    durationMinutes: 375,
+    assignedDays: ['tue', 'thu', 'sat'],
+    description: 'First core work block (after Fajr till Dhuhr)',
+    active: true,
+    steps: [
+      { id: 'st_cw1b_1', title: 'Deep focus execution & high-priority deliverables', durationMinutes: 240 },
+      { id: 'st_cw1b_2', title: 'Testing, verification & documentation', durationMinutes: 135 }
+    ]
+  },
+  {
+    id: 'rt_core_work_2_b',
+    name: 'Core Work 2B',
+    title: 'Core Work 2B',
+    categoryId: 'career',
+    startTime: '13:00',
+    endTime: '15:45',
+    durationMinutes: 165,
+    assignedDays: ['tue', 'thu', 'sat'],
+    description: 'Second core work block (after Dhuhr till Asr)',
+    active: true,
+    steps: [
+      { id: 'st_cw2b_1', title: 'Technical implementation & problem solving', durationMinutes: 120 },
+      { id: 'st_cw2b_2', title: 'Code sync & status review', durationMinutes: 45 }
+    ]
+  },
+  {
+    id: 'rt_core_work_3_b',
+    name: 'Core Work 3B',
+    title: 'Core Work 3B',
+    categoryId: 'career',
+    startTime: '16:45',
+    endTime: '19:45',
+    durationMinutes: 180,
+    assignedDays: ['tue', 'thu', 'sat'],
+    description: 'Third core work block (after Asr till Isha)',
+    active: true,
+    steps: [
+      { id: 'st_cw3b_1', title: 'Architecture, refactoring & review', durationMinutes: 120 },
+      { id: 'st_cw3b_2', title: 'Day wrap-up & tomorrow alignment', durationMinutes: 60 }
+    ]
+  }
+];
+
 export const SPIRITUAL_DAILY_ROUTINES: Routine[] = [
   PRAYER_ROUTINES[0], // Fajr (05:00 - 05:40)
   ADHKAR_ROUTINES[0], // Morning Adhkar (05:40 - 06:10)
@@ -359,34 +460,8 @@ export const SPIRITUAL_DAILY_ROUTINES: Routine[] = [
 export const DEFAULT_ROUTINES: Routine[] = [
   SPIRITUAL_DAILY_ROUTINES[0], // Fajr Prayer & Quran (05:00 - 05:40, daily)
   SPIRITUAL_DAILY_ROUTINES[1], // Morning Adhkar (05:40 - 06:10, daily)
-  {
-    id: 'rt_morning_walk',
-    name: 'Morning Walk & Cold Shower',
-    title: 'Morning Walk & Cold Shower',
-    categoryId: 'fitness',
-    startTime: '06:15',
-    endTime: '07:00',
-    durationMinutes: 45,
-    assignedDays: ['mon', 'tue', 'wed', 'thu', 'fri', 'sat'],
-    description: 'Fast-paced brisk walk and invigorating cold shower',
-    active: true
-  },
-  {
-    id: 'rt_rhizan_sprint_1',
-    name: 'RHIZAN Core Deliverable Sprint',
-    title: 'RHIZAN Core Deliverable Sprint',
-    categoryId: 'career',
-    startTime: '08:30',
-    endTime: '12:30',
-    durationMinutes: 240,
-    assignedDays: ['mon', 'tue', 'wed', 'thu', 'fri', 'sat'],
-    description: 'High-impact coding and project deliverable execution',
-    active: true,
-    steps: [
-      { id: 'st_r1', title: 'Backend / frontend sprint execution', durationMinutes: 180 },
-      { id: 'st_r2', title: 'Code reviews and testing verification', durationMinutes: 60 }
-    ]
-  },
+  CORE_WORK_ROUTINES[0], // Core Work 1A (06:15 - 12:30, Mon, Wed, Fri)
+  CORE_WORK_ROUTINES[3], // Core Work 1B (06:15 - 12:30, Tue, Thu, Sat)
   SPIRITUAL_DAILY_ROUTINES[2], // Dhuhr Prayer (12:30 - 13:00, daily)
   {
     id: 'rt_lunch',
@@ -394,68 +469,19 @@ export const DEFAULT_ROUTINES: Routine[] = [
     title: 'Lunch & Midday Recharge',
     categoryId: 'personal',
     startTime: '13:00',
-    endTime: '13:45',
-    durationMinutes: 45,
+    endTime: '13:30',
+    durationMinutes: 30,
     assignedDays: ['daily'],
     description: 'Mindful nutritious meal and short mental break',
     active: true
   },
-  {
-    id: 'rt_rhizan_sprint_2',
-    name: 'RHIZAN Technical Implementation',
-    title: 'RHIZAN Technical Implementation',
-    categoryId: 'career',
-    startTime: '13:45',
-    endTime: '15:45',
-    durationMinutes: 120,
-    assignedDays: ['mon', 'tue', 'wed', 'thu', 'fri', 'sat'],
-    description: 'Component architecture, testing, and system integration',
-    active: true
-  },
+  CORE_WORK_ROUTINES[1], // Core Work 2A (13:00 - 15:45, Mon, Wed, Fri)
+  CORE_WORK_ROUTINES[4], // Core Work 2B (13:00 - 15:45, Tue, Thu, Sat)
   SPIRITUAL_DAILY_ROUTINES[3], // Asr Prayer (15:45 - 16:15, daily)
   SPIRITUAL_DAILY_ROUTINES[4], // Evening Adhkar (16:15 - 16:45, daily)
-  {
-    id: 'rt_learning',
-    name: 'Technical Mastery & Deep Dive',
-    title: 'Technical Mastery & Deep Dive',
-    categoryId: 'learning',
-    startTime: '16:45',
-    endTime: '17:45',
-    durationMinutes: 60,
-    assignedDays: ['mon', 'tue', 'wed', 'thu', 'fri', 'sat'],
-    description: 'System design patterns, AI engineering, and new framework learning',
-    active: true
-  },
-  {
-    id: 'rt_gym_workout',
-    name: 'Gym & Strength Session',
-    title: 'Gym & Strength Session',
-    categoryId: 'fitness',
-    startTime: '17:00',
-    endTime: '18:15',
-    durationMinutes: 75,
-    assignedDays: ['tue', 'thu', 'sat'],
-    description: 'Weight training, strength circuit, and 1L hydration',
-    active: true,
-    steps: [
-      { id: 'st_gym_1', title: 'Warmup & dynamic mobility', durationMinutes: 10 },
-      { id: 'st_gym_2', title: 'Compound lifts & resistance training', durationMinutes: 50 },
-      { id: 'st_gym_3', title: 'Cool down, stretching & hydration', durationMinutes: 15 }
-    ]
-  },
+  CORE_WORK_ROUTINES[2], // Core Work 3A (16:45 - 19:45, Mon, Wed, Fri)
+  CORE_WORK_ROUTINES[5], // Core Work 3B (16:45 - 19:45, Tue, Thu, Sat)
   SPIRITUAL_DAILY_ROUTINES[5], // Maghrib Prayer (18:15 - 18:45, daily)
-  {
-    id: 'rt_english',
-    name: 'English Communication Practice',
-    title: 'English Communication Practice',
-    categoryId: 'english',
-    startTime: '18:50',
-    endTime: '19:35',
-    durationMinutes: 45,
-    assignedDays: ['mon', 'wed', 'fri'],
-    description: 'Structured speaking exercises and technical listening comprehension',
-    active: true
-  },
   SPIRITUAL_DAILY_ROUTINES[6], // Isha & Witr Prayer (19:45 - 20:30, daily)
   {
     id: 'rt_reading_reset',

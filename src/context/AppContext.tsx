@@ -22,7 +22,8 @@ import {
   DEFAULT_TRANSACTIONS,
   PRAYER_ROUTINES,
   ADHKAR_ROUTINES,
-  SPIRITUAL_DAILY_ROUTINES
+  SPIRITUAL_DAILY_ROUTINES,
+  CORE_WORK_ROUTINES
 } from '../utils/seedData';
 import {
   calculateDailyProgress,
@@ -756,6 +757,12 @@ export const AppProvider = ({ children }: { children?: React.ReactNode }) => {
       SPIRITUAL_DAILY_ROUTINES.forEach((p) => {
         if (!existingIds.has(p.id)) {
           updated.push(p);
+        }
+      });
+
+      CORE_WORK_ROUTINES.forEach((cw) => {
+        if (!existingIds.has(cw.id)) {
+          updated.push(cw);
         }
       });
 
